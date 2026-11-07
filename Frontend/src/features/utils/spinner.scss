@@ -1,0 +1,86 @@
+.circular-progress {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.circular-progress::before {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid color-mix(in srgb, var(--spinner-color) 22%, transparent);
+  border-top-color: color-mix(in srgb, var(--spinner-color) 72%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--spinner-color) 22%, transparent);
+  content: "";
+  animation: circular-progress-orbit 2.4s ease-in-out infinite;
+}
+
+.circular-progress__svg {
+  position: relative;
+  z-index: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.circular-progress__svg--indeterminate {
+  animation: circular-progress-spin 1s linear infinite;
+}
+
+.circular-progress__arc {
+  transition: stroke-dashoffset 300ms ease-out;
+}
+
+.circular-progress__arc--indeterminate {
+  filter: drop-shadow(0 0 3px currentColor);
+  animation: circular-progress-glow 1.2s ease-in-out infinite alternate;
+}
+
+.circular-progress__label {
+  position: absolute;
+  z-index: 2;
+  color: #e5e7eb;
+  font-weight: 600;
+  user-select: none;
+}
+
+@keyframes circular-progress-spin {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes circular-progress-orbit {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes circular-progress-glow {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-progress__svg--indeterminate {
+    animation-duration: 2.5s;
+  }
+
+  .circular-progress::before,
+  .circular-progress__arc--indeterminate {
+    animation-duration: 3s;
+  }
+}
