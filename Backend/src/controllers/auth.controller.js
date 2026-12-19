@@ -11,6 +11,9 @@ const captchaVerifier = require("../utils/catpchaHelper")
  * @access Public
  */
 async function registerUserController(req, res) {
+    if (!process.env.JWT_SECRET) {
+        return res.status(500).json({ message: "Server authentication is not configured" })
+    }
 
     const { username, email, password, captchaToken } = req.body
 
@@ -31,15 +34,21 @@ async function registerUserController(req, res) {
     }
 
 
-        // /**captcha verifier */
-        // const isValid = captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken);
+    if (!captchaToken) {
+        return res.status(400).json({
+            success: false,
+            message: "Please complete the captcha verification"
+        })
+    }
 
-        // if(!isValid){
-        //     return res.status(400).json({
-        //         success: false,
-        //         message: "captcha verification fails, try again"
-        //     })
-        // }
+    const isValid = await captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken)
+
+    if (!isValid) {
+        return res.status(400).json({
+            success: false,
+            message: "captcha verification fails, try again"
+        })
+    }
 
 
     const hash = await bcrypt.hash(password, 10)
@@ -61,10 +70,12 @@ async function registerUserController(req, res) {
     const cookieOptions = {
         httpOnly: true,
         secure: isProduction,
-        sameSite: isProduction ? "none" : "lax"
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+        maxAge: 24 * 60 * 60 * 1000
     };  
 
-    res.cookie("token", cookieOptions);
+    res.cookie("token", token, cookieOptions);
 
 
 
@@ -86,6 +97,9 @@ async function registerUserController(req, res) {
  * @access Public
  */
 async function loginUserController(req, res) {
+    if (!process.env.JWT_SECRET) {
+        return res.status(500).json({ message: "Server authentication is not configured" })
+    }
 
     const { email, password, captchaToken } = req.body
 
@@ -107,9 +121,9 @@ async function loginUserController(req, res) {
     }
 
     /**captcha verifier */
-        const isValid = captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken);
+        const isValid = await captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken);
 
-        if(!isValid){
+        if (!isValid){
             return res.status(400).json({
                 success: false,
                 message: "captcha verification fails, try again"
@@ -127,10 +141,12 @@ async function loginUserController(req, res) {
     const cookieOptions = {
         httpOnly: true,
         secure: isProduction,
-        sameSite: isProduction ? "none" : "lax"
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+        maxAge: 24 * 60 * 60 * 1000
     };  
 
-    res.cookie("token", cookieOptions);
+    res.cookie("token", token, cookieOptions);
 
     return res.status(200).json({
         message: "User logged In successfully.",
@@ -160,7 +176,8 @@ async function logoutUserController(req, res) {
     const cookieOptions = {
         httpOnly: true,
         secure: isProduction,
-        sameSite: isProduction ? "none" : "lax"
+        sameSite: isProduction ? "none" : "lax",
+        path: "/"
     };  
 
     
@@ -181,7 +198,9 @@ async function getMeController(req, res) {
 
     const user = await userModel.findById(req.user.id)
 
-
+    if (!user) {
+        return res.status(404).json({ message: "User not found" })
+    }
 
     res.status(200).json({
         message: "User details fetched successfully",

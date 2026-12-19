@@ -31,7 +31,7 @@ const Register = () => {
                 navigate("/")
             }
 
-        }catch(err){
+        } catch {
             captchaRef.current?.resetCaptcha();
             setCaptchaToken(null);
         }
@@ -45,7 +45,6 @@ const Register = () => {
           /></main>)
            }
 
-    console.log("Current Sitekey:", import.meta.env.VITE_HCAPTCHA_SITEKEY);
     return (
         <main>
             <div className="form-container">
@@ -72,17 +71,15 @@ const Register = () => {
                             type="password" id="password" name='password' placeholder='Enter password' />
                     </div>
 
-                        {/* captcha 
-
                     <div className="captcha-box">
                         <HCaptcha
-                        sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY} // Replace with your public sitekey
+                        sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY}
                         ref={captchaRef}
                         onVerify={(token) => setCaptchaToken(token)}
                         onExpire={() => setCaptchaToken(null)}
                         onError={(err) => console.error("hCaptcha Error:", err)}
                         />      
-                    </div> */}
+                    </div>
 
                     <button className='button primary-button' >Register</button>
 

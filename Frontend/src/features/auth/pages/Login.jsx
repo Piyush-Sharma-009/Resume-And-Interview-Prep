@@ -61,17 +61,15 @@ const Login = () => {
                             type="password" id="password" name='password' placeholder='Enter password' />
                     </div>
                     
-                    {/* captcha 
-
                     <div className="captcha-box">
                         <HCaptcha
-                        sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY} // Replace with your public sitekey
+                        sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY}
                         ref={captchaRef}
                         onVerify={(token) => setCaptchaToken(token)}
                         onExpire={() => setCaptchaToken(null)}
                         onError={(err) => console.error("hCaptcha Error:", err)}
                         />      
-                    </div> */}
+                    </div>
                         
 
                     <button className='button primary-button' >Login</button>

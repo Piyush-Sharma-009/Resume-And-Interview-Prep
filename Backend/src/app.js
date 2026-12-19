@@ -7,10 +7,23 @@ const app = express()
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://resume-interview-prep-ten.vercel.app",
-    ],
+    origin: (origin, callback) => {
+        const configuredOrigins = (process.env.CORS_ORIGINS || "")
+            .split(",")
+            .map((item) => item.trim())
+            .filter(Boolean)
+        const allowedOrigins = [
+            "http://localhost:5173",
+            "https://resume-interview-prep-ten.vercel.app",
+            ...configuredOrigins
+        ]
+
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true)
+        }
+
+        return callback(new Error("Origin not allowed by CORS"))
+    },
     credentials: true
 }))
 
