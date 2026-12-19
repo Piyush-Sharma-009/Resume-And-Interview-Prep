@@ -61,7 +61,7 @@ const Login = () => {
                             type="password" id="password" name='password' placeholder='Enter password' />
                     </div>
                     
-                    {/* captcha  */}
+                    {/* captcha 
 
                     <div className="captcha-box">
                         <HCaptcha
@@ -71,7 +71,7 @@ const Login = () => {
                         onExpire={() => setCaptchaToken(null)}
                         onError={(err) => console.error("hCaptcha Error:", err)}
                         />      
-                    </div>
+                    </div> */}
                         
 
                     <button className='button primary-button' >Login</button>

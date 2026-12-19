@@ -72,7 +72,7 @@ const Register = () => {
                             type="password" id="password" name='password' placeholder='Enter password' />
                     </div>
 
-                        {/* captcha  */}
+                        {/* captcha 
 
                     <div className="captcha-box">
                         <HCaptcha
@@ -82,7 +82,7 @@ const Register = () => {
                         onExpire={() => setCaptchaToken(null)}
                         onError={(err) => console.error("hCaptcha Error:", err)}
                         />      
-                    </div>
+                    </div> */}
 
                     <button className='button primary-button' >Register</button>
 
