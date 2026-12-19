@@ -31,15 +31,15 @@ async function registerUserController(req, res) {
     }
 
 
-        /**captcha verifier */
-        const isValid = captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken);
+        // /**captcha verifier */
+        // const isValid = captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken);
 
-        if(!isValid){
-            return res.status(400).json({
-                success: false,
-                message: "captcha verification fails, try again"
-            })
-        }
+        // if(!isValid){
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "captcha verification fails, try again"
+        //     })
+        // }
 
 
     const hash = await bcrypt.hash(password, 10)
@@ -56,7 +56,15 @@ async function registerUserController(req, res) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+    const isProduction = process.env.NODE_ENV === "production";
+
+    const cookieOptions = {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax"
+    };  
+
+    res.cookie("token", cookieOptions);
 
 
 
@@ -114,7 +122,16 @@ async function loginUserController(req, res) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+   const isProduction = process.env.NODE_ENV === "production";
+
+    const cookieOptions = {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax"
+    };  
+
+    res.cookie("token", cookieOptions);
+
     return res.status(200).json({
         message: "User logged In successfully.",
         user: {
@@ -138,7 +155,17 @@ async function logoutUserController(req, res) {
         await tokenBlacklistModel.create({ token })
     }
 
-    res.clearCookie("token")
+    const isProduction = process.env.NODE_ENV === "production";
+
+    const cookieOptions = {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax"
+    };  
+
+    
+
+    res.clearCookie("token", cookieOptions);
 
     res.status(200).json({
         message: "User logged out successfully"
