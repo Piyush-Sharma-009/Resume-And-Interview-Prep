@@ -1,7 +1,10 @@
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
-
 require("dotenv").config()
+
+const dns = require('dns');
+if (process.env.NODE_ENV !== "production") {
+    dns.setServers(['8.8.8.8', '8.8.4.4']);
+}
+
 const app = require("./src/app")
 const connectToDB = require("./src/config/database")
 
