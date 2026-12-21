@@ -6,6 +6,21 @@
   isolation: isolate;
 }
 
+.circular-progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 360px;
+  text-align: center;
+}
+
+.circular-progress__message {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 .circular-progress::before {
   position: absolute;
   inset: 8%;

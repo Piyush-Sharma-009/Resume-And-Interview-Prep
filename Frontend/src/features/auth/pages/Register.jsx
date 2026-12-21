@@ -15,7 +15,7 @@ const Register = () => {
     const [ password, setPassword ] = useState("")
     const [ showPassword, setShowPassword ] = useState(false)
 
-    const {loading,handleRegister} = useAuth()
+    const {loading,initialLoading,handleRegister} = useAuth()
     
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -25,13 +25,26 @@ const Register = () => {
         }
     }
 
+    if(initialLoading){
+        return (
+            <main>
+                <CircularProgress
+                    size={56}
+                    strokeWidth={5}
+                    color="#10b981"
+                    message="The app may take a little longer to open after a period of inactivity. Thanks for waiting."
+                />
+            </main>
+        )
+    }
+
     if(loading){
-               return (<main><CircularProgress
+        return (<main><CircularProgress
             size={56}
             strokeWidth={5}
             color="#10b981"
-          /></main>)
-           }
+        /></main>)
+    }
 
     return (
         <main>

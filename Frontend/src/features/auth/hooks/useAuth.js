@@ -7,7 +7,7 @@ import { login, register, logout, getMe } from "../services/auth.api";
 export const useAuth = () => {
 
     const context = useContext(AuthContext)
-    const { user, setUser, loading, setLoading } = context
+    const { user, setUser, loading, setLoading, initialLoading, setInitialLoading } = context
 
 
     const handleLogin = useCallback(async ({ email, password }) => {
@@ -60,11 +60,12 @@ export const useAuth = () => {
                 setUser(null)
             } finally {
                 setLoading(false)
+                setInitialLoading(false)
             }
         }
 
         getAndSetUser()
-    }, [setLoading, setUser])
+    }, [setLoading, setInitialLoading, setUser])
 
-    return { user, loading, handleRegister, handleLogin, handleLogout }
+    return { user, loading, initialLoading, handleRegister, handleLogin, handleLogout }
 }

@@ -10,7 +10,7 @@ import CircularProgress from "../../utils/CircularProgress";
 
 const Login = () => {
 
-    const { loading, handleLogin } = useAuth()
+    const { loading, initialLoading, handleLogin } = useAuth()
     const navigate = useNavigate()
 
     const [ email, setEmail ] = useState("")
@@ -25,13 +25,26 @@ const Login = () => {
         }
     }
 
+   if(initialLoading){
+        return (
+            <main>
+                <CircularProgress
+                    size={56}
+                    strokeWidth={5}
+                    color="#10b981"
+                    message="The app may take a little longer to open after a period of inactivity. Thanks for waiting."
+                />
+            </main>
+        )
+   }
+
    if(loading){
-              return (<main><CircularProgress
-           size={56}
-           strokeWidth={5}
-           color="#10b981"
-         /></main>)
-          }
+        return (<main><CircularProgress
+            size={56}
+            strokeWidth={5}
+            color="#10b981"
+        /></main>)
+   }
 
 
     return (
