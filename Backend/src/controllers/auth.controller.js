@@ -2,7 +2,14 @@ const userModel = require("../models/user.model")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
-const captchaVerifier = require("../utils/catpchaHelper")
+
+function normalizeEmail(email) {
+    return typeof email === "string" ? email.trim().toLowerCase() : ""
+}
+
+function escapeRegex(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
 
 
 /**
@@ -15,7 +22,8 @@ async function registerUserController(req, res) {
         return res.status(500).json({ message: "Server authentication is not configured" })
     }
 
-    const { username, email, password, captchaToken } = req.body
+    const { username, password } = req.body
+    const email = normalizeEmail(req.body.email)
 
     if (!username || !email || !password) {
         return res.status(400).json({
@@ -23,30 +31,14 @@ async function registerUserController(req, res) {
         })
     }
 
+    const emailPattern = new RegExp(`^\\s*${escapeRegex(email)}\\s*$`, "i")
     const isUserAlreadyExists = await userModel.findOne({
-        $or: [ { username }, { email } ]
+        $or: [ { username }, { email: emailPattern } ]
     })
 
     if (isUserAlreadyExists) {
         return res.status(400).json({
             message: "Account already exists with this email address or username"
-        })
-    }
-
-
-    if (!captchaToken) {
-        return res.status(400).json({
-            success: false,
-            message: "Please complete the captcha verification"
-        })
-    }
-
-    const isValid = await captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken)
-
-    if (!isValid) {
-        return res.status(400).json({
-            success: false,
-            message: "captcha verification fails, try again"
         })
     }
 
@@ -101,9 +93,18 @@ async function loginUserController(req, res) {
         return res.status(500).json({ message: "Server authentication is not configured" })
     }
 
-    const { email, password, captchaToken } = req.body
+    const email = normalizeEmail(req.body.email)
+    const { password } = req.body
 
-    const user = await userModel.findOne({ email })
+    if (!email || !password) {
+        return res.status(400).json({
+            success: false,
+            message: "Please provide email and password"
+        })
+    }
+
+    const emailPattern = new RegExp(`^\\s*${escapeRegex(email)}\\s*$`, "i")
+    const user = await userModel.findOne({ email: emailPattern })
 
     if (!user) {
         return res.status(400).json({
@@ -119,16 +120,6 @@ async function loginUserController(req, res) {
             message: "Invalid email or password"
         })
     }
-
-    /**captcha verifier */
-        const isValid = await captchaVerifier(process.env.HCAPTCHA_SECRET, captchaToken);
-
-        if (!isValid){
-            return res.status(400).json({
-                success: false,
-                message: "captcha verification fails, try again"
-            })
-        }
 
     const token = jwt.sign(
         { id: user._id, username: user.username },

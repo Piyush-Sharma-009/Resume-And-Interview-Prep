@@ -1,7 +1,6 @@
-import React,{useState, useRef} from 'react'
+import { useState } from 'react'
 import { useNavigate, Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
-import HCaptcha from '@hcaptcha/react-hcaptcha'
 import "../styles/register.scss"
 
     // loading component 
@@ -14,26 +13,15 @@ const Register = () => {
     const [ username, setUsername ] = useState("")
     const [ email, setEmail ] = useState("")
     const [ password, setPassword ] = useState("")
-
-    /**catcha state component */
-    const [captchaToken, setCaptchaToken] = useState(null);
-      const captchaRef = useRef(null);
-
+    const [ showPassword, setShowPassword ] = useState(false)
 
     const {loading,handleRegister} = useAuth()
     
     const handleSubmit = async (e) => {
         e.preventDefault()
-
-        try{   
-            const isRegisterd = await handleRegister({username,email,password, captchaToken})
-            if(isRegisterd){
-                navigate("/")
-            }
-
-        } catch {
-            captchaRef.current?.resetCaptcha();
-            setCaptchaToken(null);
+        const isRegistered = await handleRegister({username,email,password})
+        if(isRegistered){
+            navigate("/")
         }
     }
 
@@ -66,19 +54,31 @@ const Register = () => {
                     </div>
                     <div className="input-group">
                         <label htmlFor="password">Password</label>
-                        <input
-                            onChange={(e) => { setPassword(e.target.value) }}
-                            type="password" id="password" name='password' placeholder='Enter password' />
-                    </div>
-
-                    <div className="captcha-box">
-                        <HCaptcha
-                        sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY}
-                        ref={captchaRef}
-                        onVerify={(token) => setCaptchaToken(token)}
-                        onExpire={() => setCaptchaToken(null)}
-                        onError={(err) => console.error("hCaptcha Error:", err)}
-                        />      
+                        <div className="password-input-wrapper">
+                            <input
+                                onChange={(e) => { setPassword(e.target.value) }}
+                                type={showPassword ? "text" : "password"}
+                                id="password"
+                                name='password'
+                                placeholder='Enter password' />
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() => setShowPassword((visible) => !visible)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                title={showPassword ? "Hide password" : "Show password"}>
+                                {showPassword ? (
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 3l18 18M10.6 10.7a2 2 0 002.7 2.7M9.9 4.2A10.8 10.8 0 0112 4c5.5 0 9.5 5.5 9.5 8 0 1-.7 2.4-1.8 3.7M6.2 6.2C4.1 7.7 2.5 10 2.5 12c0 2.5 4 8 9.5 8 1.3 0 2.5-.3 3.6-.7" />
+                                    </svg>
+                                ) : (
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M2.5 12c0-2.5 4-8 9.5-8s9.5 5.5 9.5 8-4 8-9.5 8-9.5-5.5-9.5-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                )}
+                            </button>
+                        </div>
                     </div>
 
                     <button className='button primary-button' >Register</button>

@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hcaptcha/react-hcaptcha": "^2.2.0",
     "axios": "^1.13.5",
     "dotenv": "^18.0.8",
     "react": "^19.2.0",

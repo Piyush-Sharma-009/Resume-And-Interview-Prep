@@ -10,10 +10,10 @@ export const useAuth = () => {
     const { user, setUser, loading, setLoading } = context
 
 
-    const handleLogin = useCallback(async ({ email, password, captchaToken }) => {
+    const handleLogin = useCallback(async ({ email, password }) => {
         setLoading(true)
         try {
-            const data = await login({ email, password, captchaToken })
+            const data = await login({ email, password })
             setUser(data.user)
             return true;
         } catch (err) {
@@ -24,10 +24,10 @@ export const useAuth = () => {
         }
     }, [setLoading, setUser])
 
-    const handleRegister = useCallback(async ({ username, email, password,captchaToken }) => {
+    const handleRegister = useCallback(async ({ username, email, password }) => {
         setLoading(true)
         try {
-            const data = await register({ username, email, password, captchaToken })
+            const data = await register({ username, email, password })
             alert(data.message)
             setUser(data.user)
             return true;

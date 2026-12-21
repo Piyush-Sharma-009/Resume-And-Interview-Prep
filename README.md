@@ -20,8 +20,6 @@ An AI-powered web application that analyzes resumes against job descriptions and
 - **AI:** Google Gemini API
 - **Authentication:** JWT, bcrypt, Cookie Parser
 - **PDF Processing:** pdf-parse, Puppeteer
-- **Security:** hCaptcha
-
 ## Prerequisites
 
 Make sure you have the following installed or configured:
@@ -30,8 +28,6 @@ Make sure you have the following installed or configured:
 - npm
 - MongoDB Atlas account or local MongoDB
 - Google Gemini API key
-- hCaptcha account (site key and secret key)
-
 ## Installation & Setup
 
 ### 1. Clone the Repository
@@ -55,7 +51,6 @@ PORT=3000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 GOOGLE_GENAI_API_KEY=your_gemini_api_key
-HCAPTCHA_SECRET=your_hcaptcha_secret
 NODE_ENV=development
 CORS_ORIGINS=http://localhost:5173
 ```
@@ -78,7 +73,6 @@ npm install
 Create a `.env` file inside the `Frontend` directory:
 
 ```env
-VITE_HCAPTCHA_SITEKEY=your_hcaptcha_site_key
 VITE_API_URL=http://localhost:3000
 ```
 
@@ -101,7 +95,6 @@ Configure the backend deployment with:
 ```env
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=a_long_random_secret
-HCAPTCHA_SECRET=your_hcaptcha_secret
 GOOGLE_GENAI_API_KEY=your_gemini_api_key
 NODE_ENV=production
 CORS_ORIGINS=https://your-frontend-domain.example,https://your-vercel-preview.vercel.app
@@ -111,7 +104,6 @@ Configure the frontend deployment with:
 
 ```env
 VITE_API_URL=https://your-backend-domain.example
-VITE_HCAPTCHA_SITEKEY=your_hcaptcha_site_key
 ```
 
 ## Project Structure
