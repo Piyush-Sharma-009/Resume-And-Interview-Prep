@@ -8,12 +8,8 @@ const configuredOrigins = (process.env.CORS_ORIGINS || "")
     .map((item) => item.trim())
     .filter(Boolean)
 
-if (process.env.NODE_ENV === "production" && configuredOrigins.length === 0) {
-    throw new Error("CORS_ORIGINS must be configured in production")
-}
-
 const allowedOrigins = new Set([
-    ...(process.env.NODE_ENV === "production" ? ["resume-interview-prep-ten.vercel.app"] : ["http://localhost:5173"]),
+    ...(process.env.NODE_ENV === "production" ? ["https://resume-interview-prep-ten.vercel.app"] : ["http://localhost:5173"]),
     ...configuredOrigins
 ])
 

@@ -90,7 +90,7 @@ http://localhost:5173
 
 ### Deployment environment variables
 
-Configure the backend deployment with:
+Configure the backend deployment (for example, in Render's environment settings) with:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
@@ -99,6 +99,10 @@ GOOGLE_GENAI_API_KEY=your_gemini_api_key
 NODE_ENV=production
 CORS_ORIGINS=https://your-frontend-domain.example,https://your-vercel-preview.vercel.app
 ```
+
+`CORS_ORIGINS` is optional when using the default frontend at
+`https://resume-interview-prep-ten.vercel.app`. For any other frontend domain,
+set it to the exact origin(s), comma-separated, with no trailing slash.
 
 Configure the frontend deployment with:
 
