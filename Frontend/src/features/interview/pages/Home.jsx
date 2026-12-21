@@ -2,11 +2,13 @@ import React, { useState, useRef } from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
+import { useAuth } from '../../auth/hooks/useAuth.js'
 
 
 const Home = () => {
 
     const { loading, generateReport,reports } = useInterview()
+    const { loading: authLoading, handleLogout } = useAuth()
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const [ resumeFile, setResumeFile ] = useState(null)
@@ -14,6 +16,15 @@ const Home = () => {
     const resumeInputRef = useRef()
 
     const navigate = useNavigate()
+
+    const handleLogoutClick = async () => {
+        try {
+            await handleLogout()
+            navigate('/login')
+        } catch (error) {
+            window.alert(error.response?.data?.message || "Unable to log out. Please try again.")
+        }
+    }
 
     const handleGenerateReport = async () => {
         const hasJobDescription = jobDescription.trim().length > 0
@@ -48,10 +59,19 @@ const Home = () => {
         <div className='home-page'>
 
             {/* Page Header */}
-            <header className='page-header'>
-                <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
-                <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
-            </header>
+            <div className='home-page__header'>
+                <header className='page-header'>
+                    <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
+                    <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
+                </header>
+                <button
+                    className='logout-btn'
+                    type='button'
+                    onClick={handleLogoutClick}
+                    disabled={authLoading}>
+                    {authLoading ? "Logging out..." : "Log out"}
+                </button>
+            </div>
 
             {/* Main Card */}
             <div className='interview-card'>

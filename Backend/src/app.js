@@ -3,22 +3,25 @@ const cookieParser = require("cookie-parser")
 const cors = require("cors")
 
 const app = express()
+const configuredOrigins = (process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+
+if (process.env.NODE_ENV === "production" && configuredOrigins.length === 0) {
+    throw new Error("CORS_ORIGINS must be configured in production")
+}
+
+const allowedOrigins = new Set([
+    ...(process.env.NODE_ENV === "production" ? ["resume-interview-prep-ten.vercel.app"] : ["http://localhost:5173"]),
+    ...configuredOrigins
+])
 
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
     origin: (origin, callback) => {
-        const configuredOrigins = (process.env.CORS_ORIGINS || "")
-            .split(",")
-            .map((item) => item.trim())
-            .filter(Boolean)
-        const allowedOrigins = [
-            "http://localhost:5173",
-            "https://resume-interview-prep-ten.vercel.app",
-            ...configuredOrigins
-        ]
-
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.has(origin)) {
             return callback(null, true)
         }
 
